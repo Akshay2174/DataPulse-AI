@@ -1,0 +1,6 @@
+order_id,order_date,product,category,quantity,price,region
+1001,2026-12-01,Laptop,Electronics,2,55000,South
+1002,2026-12-01,Mouse,Accessories,5,800,North
+1003,2026-12-02,Keyboard,Accessories,3,1500,East
+1004,2026-12-02,Monitor,Electronics,2,12000,West
+1005,2026-12-03,Headphones,Accessories,4,2500,South
