@@ -6,6 +6,9 @@ from src.transformation import calculate_monthly_revenue
 from src.cleaning import clean_sales_data
 from src.quality import separate_valid_and_invalid_records
 from src.quarantine import save_quarantined_records
+from src.database import get_db_connection
+from src.database import insert_sales_data
+
 sales_df = load_sales_data()
 
 if sales_df is not None:
@@ -22,7 +25,7 @@ if sales_df is not None:
         validate_sales_data(valid_df)
 
         sales_df = transform_sales_data(valid_df)
-
+        insert_sales_data(sales_df)
         total_revenue = (
             sales_df["quantity"] * sales_df["price"]
         ).sum()
@@ -33,3 +36,14 @@ if sales_df is not None:
 
     except ValueError as error:
         print("Data validation failed:", error)
+
+    try:
+        connection = get_db_connection()
+
+        if connection.is_connected():
+            print("MySQL connection successful!")
+
+        connection.close()
+
+    except Exception as error:
+        print("Database connection failed:", error)
